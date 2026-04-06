@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Veille Technologique - Mathis Romer</title>
+  <link rel="stylesheet" href="tokens.css"/>
+  <style>
+    #bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+    .mask-top,.mask-bottom,nav.pill,main,footer{position:relative;z-index:1;}
+    .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+    .tool-card{background:var(--neutral-alpha-weak);border:1px solid var(--neutral-border-medium);border-radius:var(--radius-m);padding:16px;display:flex;flex-direction:column;gap:7px;transition:border-color var(--transition-micro-medium);}
+    .tool-card:hover{border-color:var(--neutral-border-strong);}
+    .tool-name{font-size:0.88rem;font-weight:600;color:var(--neutral-on-background-strong);}
+    .tool-desc{font-size:0.77rem;color:var(--neutral-on-background-weak);line-height:1.5;}
+    .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    @media(max-width:560px){.news-grid{grid-template-columns:1fr;}}
+    .ncard{background:rgba(22,22,22,0.6);border:1px solid var(--neutral-border-medium);border-radius:var(--radius-m);padding:16px 18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:border-color var(--transition-micro-medium),transform var(--transition-macro-medium);backdrop-filter:blur(6px);}
+    .ncard:hover{border-color:var(--neutral-border-strong);transform:translateY(-2px);}
+    .ncard.feat{grid-column:1/-1;border-color:var(--brand-border-weak);background:rgba(6,182,212,0.03);}
+    .nsrc{font-size:11px;font-weight:700;color:var(--brand-on-background-medium);text-transform:uppercase;letter-spacing:0.05em;}
+    .ndate{font-size:11px;color:var(--neutral-on-background-weak);}
+    .ntitle{font-size:0.93rem;font-weight:600;color:var(--neutral-on-background-strong);line-height:1.4;}
+    .ntitle.lg{font-size:1.05rem;}
+    .nbody{font-size:0.82rem;color:var(--neutral-on-background-medium);line-height:1.65;}
+    .stat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;}
+    .stat-card{padding:14px;border:1px solid var(--neutral-border-medium);border-radius:var(--radius-m);background:var(--neutral-alpha-weak);}
+    .stat-num{font-size:1.6rem;font-weight:700;letter-spacing:-0.04em;color:var(--brand-on-background-strong);line-height:1;}
+    .stat-lbl{font-size:0.74rem;color:var(--neutral-on-background-weak);line-height:1.4;margin-top:3px;}
+    .tl{position:relative;padding-left:22px;}
+    .tl::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--brand-border-medium),transparent);}
+    .tl-item{position:relative;padding-bottom:24px;}
+    .tl-dot{position:absolute;left:-26px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--brand-solid);box-shadow:0 0 7px var(--brand-border-strong);}
+    .tl-date{font-size:0.73rem;color:var(--brand-on-background-medium);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;}
+    .tl-title{font-size:0.93rem;font-weight:600;color:var(--neutral-on-background-strong);margin-bottom:5px;}
+    .tl-body{font-size:0.82rem;color:var(--neutral-on-background-medium);line-height:1.65;}
+    .qblock{border-left:2px solid var(--brand-border-medium);padding:10px 18px;background:var(--brand-alpha-weak);border-radius:0 var(--radius-s) var(--radius-s) 0;}
+    .qblock p{font-size:0.88rem;color:var(--neutral-on-background-medium);font-style:italic;line-height:1.7;}
+    .qblock cite{font-size:0.74rem;color:var(--neutral-on-background-weak);margin-top:5px;display:block;font-style:normal;}
+    .sisr-box{background:var(--brand-alpha-weak);border:1px solid var(--brand-border-weak);border-radius:var(--radius-m);padding:18px 20px;}
+    .pilier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+    .pilier-card{background:rgba(22,22,22,0.6);border:1px solid var(--neutral-border-medium);border-radius:var(--radius-m);padding:18px;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(6px);transition:border-color var(--transition-micro-medium);}
+    .pilier-card:hover{border-color:var(--brand-border-medium);}
+    .pilier-num{font-family:monospace;font-size:0.72rem;color:var(--brand-on-background-medium);font-weight:600;letter-spacing:0.06em;}
+    .pilier-title{font-size:0.92rem;font-weight:600;color:var(--neutral-on-background-strong);}
+    .pilier-desc{font-size:0.78rem;color:var(--neutral-on-background-weak);line-height:1.55;}
+    .sep{border:none;border-top:1px solid var(--neutral-border-weak);margin:0;}
+    .sh{margin-bottom:18px;}
+    .sh h2{font-size:1.2rem;font-weight:600;letter-spacing:-0.02em;color:var(--neutral-on-background-strong);}
+    .sh p{font-size:0.8rem;color:var(--neutral-on-background-weak);margin-top:3px;}
+    .rss-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;background:var(--neutral-alpha-weak);border:1px solid var(--neutral-border-medium);border-bottom:none;border-radius:var(--radius-m) var(--radius-m) 0 0;}
+    .rss-name{font-size:0.82rem;font-weight:600;color:var(--neutral-on-background-strong);}
+    .rss-url{font-size:0.72rem;color:var(--neutral-on-background-weak);}
+    .rss-live{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:600;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);color:var(--brand-on-background-medium);}
+    .rss-live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--brand-solid);animation:blink 2s infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+    .rss-items{border:1px solid var(--neutral-border-medium);border-radius:0 0 var(--radius-m) var(--radius-m);overflow:hidden;}
+    .rss-item{display:flex;flex-direction:column;gap:5px;padding:12px 14px;border-bottom:1px solid var(--neutral-border-weak);text-decoration:none;color:inherit;transition:background var(--transition-micro-medium);}
+    .rss-item:last-child{border-bottom:none;}
+    .rss-item:hover{background:var(--neutral-alpha-weak);}
+    .rss-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+    .rtype{font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 6px;border-radius:9999px;}
+    .rdate{font-size:11px;color:var(--neutral-on-background-weak);}
+    .rtitle{font-size:0.86rem;font-weight:600;color:var(--neutral-on-background-strong);line-height:1.4;}
+    .rbody{font-size:0.79rem;color:var(--neutral-on-background-medium);line-height:1.6;}
+    .t-alerte{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#f87171;}
+    .t-rapport{background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);color:var(--brand-on-background-medium);}
+    .t-actu{background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);color:#c084fc;}
+    .t-analyse{background:rgba(251,146,60,0.08);border:1px solid rgba(251,146,60,0.2);color:#fb923c;}
+    .t-guide{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);color:#4ade80;}
+    .src{display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;color:var(--brand-on-background-medium);text-decoration:none;}
+    .src:hover{color:var(--brand-on-background-strong);}
+  </style>
+</head>
+<body>
+<div class="mask-top"></div>
+<div class="mask-bottom"></div>
+<nav class="pill">
+  <a href="index.html" class="home-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+  <div class="nav-sep"></div>
+  <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="nav-label">A propos</span></a>
+  <a href="experiences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="nav-label">Experiences</span></a>
+  <a href="competences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Competences</span></a>
+  <a href="veille.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span class="nav-label">Veille</span></a>
+  <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="nav-label">Contact</span></a>
+</nav>
+<main>
+  <div class="column gap-48">
+
+    <!-- TITRE -->
+    <div class="col gap-8 reveal reveal-d1">
+      <h1 class="display-strong-l">Veille Technologique</h1>
+      <p class="body-default-xl">Sujet : Le Zero Trust &mdash; le nouveau paradigme de securite des reseaux et des SI.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="reveal reveal-d2">
+      <div class="sh"><h2>Le Zero Trust en chiffres</h2><p>Adoption et impact mesures en 2025-2026</p></div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-num">61%</div><div class="stat-lbl">des organisations engagees dans un parcours Zero Trust (Ponemon 2025)</div></div>
+        <div class="stat-card"><div class="stat-num">15k</div><div class="stat-lbl">entites francaises concernees par NIS2 imposant le Zero Trust</div></div>
+        <div class="stat-card"><div class="stat-num">+34%</div><div class="stat-lbl">de croissance du marche ZTNA en 2025 (Gartner)</div></div>
+        <div class="stat-card"><div class="stat-num">2026</div><div class="stat-lbl">Zero Trust architecture de securite par defaut selon Gartner</div></div>
+      </div>
+    </div>
+
+    <hr class="sep reveal">
+
+    <!-- DEFINITION -->
+    <div class="reveal reveal-d2">
+      <div class="sh"><h2>Qu'est-ce que le Zero Trust ?</h2><p>Principe fondamental et piliers de l'architecture</p></div>
+      <div class="col gap-16">
+        <p class="body-default-l">Le Zero Trust est un modele de securite base sur le principe <strong style="color:var(--neutral-on-background-strong);">"ne jamais faire confiance, toujours verifier"</strong>. Contrairement aux approches traditionnelles qui font confiance a tout ce qui est dans le perimetre reseau, le Zero Trust considere que toute ressource, qu'elle soit interne ou externe, peut etre compromise.</p>
+        <div class="qblock">
+          <p>Le Zero Trust n'est pas un produit mais une strategie. Il repose sur la verification continue de chaque acces, independamment de la localisation de l'utilisateur ou de l'appareil.</p>
+          <cite>— ANSSI, Recommandations pour une architecture Zero Trust, 2024</cite>
+        </div>
+        <div class="pilier-grid">
+          <div class="pilier-card">
+            <div class="pilier-num">PILIER 01</div>
+            <div class="pilier-title">Identite</div>
+            <div class="pilier-desc">Authentification forte de chaque utilisateur. MFA, IAM, acces conditionnel base sur le contexte.</div>
+          </div>
+          <div class="pilier-card">
+            <div class="pilier-num">PILIER 02</div>
+            <div class="pilier-title">Appareils</div>
+            <div class="pilier-desc">Verification de la conformite de chaque terminal avant tout acces. MDM, inventaire parc, EDR.</div>
+          </div>
+          <div class="pilier-card">
+            <div class="pilier-num">PILIER 03</div>
+            <div class="pilier-title">Reseau</div>
+            <div class="pilier-desc">Micro-segmentation, NGFW, ZTNA. Limiter les deplacements lateraux en cas de compromission.</div>
+          </div>
+          <div class="pilier-card">
+            <div class="pilier-num">PILIER 04</div>
+            <div class="pilier-title">Applications</div>
+            <div class="pilier-desc">Controle d'acces granulaire aux applications. Acces au moindre privilege, WAF, API Gateway.</div>
+          </div>
+          <div class="pilier-card">
+            <div class="pilier-num">PILIER 05</div>
+            <div class="pilier-title">Donnees</div>
+            <div class="pilier-desc">Classification, chiffrement et DLP. Proteger la donnee ou qu'elle se trouve.</div>
+          </div>
+          <div class="pilier-card">
+            <div class="pilier-num">PILIER 06</div>
+            <div class="pilier-title">Visibilite</div>
+            <div class="pilier-desc">SIEM, logs centralises, detection comportementale. Surveiller en continu pour reagir vite.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep reveal">
+
+    <!-- ACTUALITES -->
+    <div class="reveal reveal-d3">
+      <div class="sh"><h2>Actualites recentes</h2><p>Les dernieres informations sur le Zero Trust et la securite reseau</p></div>
+      <div class="news-grid">
+        <div class="ncard feat">
+          <div class="row gap-8"><span class="nsrc">ANSSI</span><span class="ndate">Mars 2026</span></div>
+          <div class="ntitle lg">NIS2 : la France accelère la mise en conformite Zero Trust pour 15 000 entites</div>
+          <div class="nbody">La directive NIS2 transposee en droit francais contraint un nombre massif d'organisations a implementer segmentation reseau, gestion des identites et surveillance continue — les composantes cles du Zero Trust.</div>
+          <div class="skill-tags-row"><span class="tag">NIS2</span><span class="tag">Conformite</span><span class="tag">France</span></div>
+        </div>
+        <div class="ncard">
+          <div class="row gap-8"><span class="nsrc">Gartner</span><span class="ndate">2026</span></div>
+          <div class="ntitle">Zero Trust : architecture de securite par defaut en entreprise</div>
+          <div class="nbody">Gartner confirme que le Zero Trust est devenu le modele de reference. Les technologies phares : IAM, ZTNA, microsegmentation NGFW, SIEM couple a l'IA.</div>
+        </div>
+        <div class="ncard">
+          <div class="row gap-8"><span class="nsrc">Ponemon Institute</span><span class="ndate">2025</span></div>
+          <div class="ntitle">61% des organisations engagees dans un parcours Zero Trust</div>
+          <div class="nbody">L'etude annuelle montre une adoption massive : contre moins de 30% en 2021, la majorite des grandes organisations ont amorce leur transition Zero Trust.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep reveal">
+
+    <!-- FLUX RSS / SOURCES SUIVIES -->
+    <div class="reveal reveal-d3">
+      <div class="sh"><h2>Sources suivies en temps reel</h2><p>Flux et alertes que je consulte regulierement</p></div>
+      <div class="col gap-16">
+        <div>
+          <div class="rss-header">
+            <div class="col gap-1"><span class="rss-name">ANSSI — CERT-FR</span><span class="rss-url">cyber.gouv.fr / cert.ssi.gouv.fr</span></div>
+            <span class="rss-live">Suivi actif</span>
+          </div>
+          <div class="rss-items">
+            <div class="rss-item">
+              <div class="rss-meta"><span class="rtype t-alerte">Alerte</span><span class="rdate">2026</span></div>
+              <div class="rtitle">Vulnerabilites critiques sur equipements reseau Cisco et Palo Alto</div>
+              <div class="rbody">Patches urgents a appliquer sur les firewalls NGFW — directement en lien avec les equipements utilises chez Orange.</div>
+            </div>
+            <div class="rss-item">
+              <div class="rss-meta"><span class="rtype t-guide">Guide</span><span class="rdate">2025</span></div>
+              <div class="rtitle">Recommandations pour la securisation des systemes d'information hospitaliers</div>
+              <div class="rbody">Guide specifique au secteur de sante — tres pertinent apres mon stage a l'Hopital Necker (AP-HP).</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="rss-header">
+            <div class="col gap-1"><span class="rss-name">The Hacker News</span><span class="rss-url">thehackernews.com</span></div>
+            <span class="rss-live">Suivi actif</span>
+          </div>
+          <div class="rss-items">
+            <div class="rss-item">
+              <div class="rss-meta"><span class="rtype t-actu">Actu</span><span class="rdate">2026</span></div>
+              <div class="rtitle">ZTNA remplace les VPN dans 40% des grandes entreprises europeennes</div>
+              <div class="rbody">Adoption acceleree du Zero Trust Network Access comme alternative aux VPN traditionnels, notamment dans les telecoms.</div>
+            </div>
+            <div class="rss-item">
+              <div class="rss-meta"><span class="rtype t-analyse">Analyse</span><span class="rdate">2025</span></div>
+              <div class="rtitle">Active Directory : cible prioritaire des attaquants, comment le proteger</div>
+              <div class="rbody">L'AD reste le vecteur d'attaque le plus exploite — renforce l'importance des GPO et des droits d'acces stricts.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep reveal">
+
+    <!-- TIMELINE -->
+    <div class="reveal reveal-d3">
+      <div class="sh"><h2>Chronologie des evenements cles</h2><p>Evolution du Zero Trust depuis 2021</p></div>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2021</div>
+          <div class="tl-title">Executive Order americain : Zero Trust obligatoire pour les agences federales</div>
+          <div class="tl-body">Le gouvernement americain impose le Zero Trust dans toutes ses agences. Point de bascule mondial qui accelere l'adoption dans le prive.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2023</div>
+          <div class="tl-title">ANSSI publie ses premieres recommandations Zero Trust pour la France</div>
+          <div class="tl-body">L'agence nationale de securite des SI formalise un cadre d'architecture Zero Trust adapte aux organisations francaises.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2025</div>
+          <div class="tl-title">61% des organisations engagees dans un parcours Zero Trust (Ponemon)</div>
+          <div class="tl-body">L'etude annuelle de l'Institut Ponemon montre que la majorite des grandes organisations mondiales ont amorce leur transition Zero Trust.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">2025 - 2026</div>
+          <div class="tl-title">NIS2 : 15 000 entites francaises contraintes de renforcer leur securite reseau</div>
+          <div class="tl-body">La directive NIS2 transposee en droit francais oblige un nombre massif d'organisations a mettre en oeuvre segmentation, gestion des identites et surveillance continue.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Mars 2026</div>
+          <div class="tl-title">Zero Trust : architecture de securite par defaut en entreprise (Gartner)</div>
+          <div class="tl-body">Gartner confirme que le Zero Trust est devenu le modele de reference. Les technologies phares : IAM, ZTNA, microsegmentation par NGFW, SIEM couple a l'IA pour la detection comportementale.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep reveal">
+
+    <!-- LIEN SISR ET STAGES -->
+    <div class="reveal reveal-d4">
+      <div class="sh"><h2>Lien avec ma formation SISR et mes stages</h2><p>Les competences que j'ai pratiquees sont au coeur du Zero Trust</p></div>
+      <div class="sisr-box">
+        <p class="body-default-m" style="margin-bottom:12px;color:var(--neutral-on-background-medium);">Chaque competence acquise en stage correspond directement a un pilier du Zero Trust :</p>
+        <div class="col gap-10">
+          <p class="body-default-m" style="margin:0;"><strong style="color:var(--neutral-on-background-strong);">Active Directory (GPO, utilisateurs, droits d'acces)</strong> &rarr; Pilier Identite. Brique centrale de la gestion des acces dans toute architecture Zero Trust Microsoft.</p>
+          <div class="line-h"></div>
+          <p class="body-default-m" style="margin:0;"><strong style="color:var(--neutral-on-background-strong);">Infrastructure reseau chez Orange (Saint-Denis)</strong> &rarr; Pilier Reseau. Environnement telecoms grande echelle — terrain ideal pour comprendre la micro-segmentation et les flux reseau en production.</p>
+          <div class="line-h"></div>
+          <p class="body-default-m" style="margin:0;"><strong style="color:var(--neutral-on-background-strong);">Support IT a l'Hopital Necker (AP-HP)</strong> &rarr; Pilier Appareils et Disponibilite. En milieu hospitalier, la conformite des terminaux et la disponibilite des systemes sont critiques — les contraintes Zero Trust y sont maximales.</p>
+          <div class="line-h"></div>
+          <p class="body-default-m" style="margin:0;"><strong style="color:var(--neutral-on-background-strong);">Gestion des tickets GLPI et suivi de parc</strong> &rarr; Pilier Visibilite. L'inventaire du parc et le suivi des incidents sont le socle de la visibilite necessaire au Zero Trust.</p>
+          <div class="line-h"></div>
+          <p class="body-default-m" style="margin:0;"><strong style="color:var(--neutral-on-background-strong);">Analyse de risque (EBIOS, cartographie)</strong> &rarr; Fondation transverse. La methodologie d'analyse de risque permet d'identifier les menaces et de prioriser les controles Zero Trust a mettre en oeuvre.</p>
+        </div>
+        <div class="skill-tags-row" style="margin-top:14px;">
+          <span class="tag">Active Directory = Pilier Identite</span>
+          <span class="tag">Orange = Pilier Reseau</span>
+          <span class="tag">Necker = Disponibilite critique</span>
+          <span class="tag">GLPI = Visibilite parc</span>
+          <span class="tag">EBIOS = Analyse risque</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep reveal">
+
+    <!-- SOURCES -->
+    <div class="reveal reveal-d5 col gap-12">
+      <div class="sh" style="margin-bottom:12px;"><h2>Sources utilisees</h2><p>Classees par canal de veille</p></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div class="col gap-6">
+          <p class="body-default-s" style="font-weight:600;color:var(--neutral-on-background-medium);margin-bottom:4px;">Presse et sites specialises</p>
+          <a class="src" href="https://www.lemagit.fr" target="_blank">LeMagIT — lemagit.fr</a>
+          <a class="src" href="https://itsocial.fr" target="_blank">IT Social — itsocial.fr</a>
+          <a class="src" href="https://www.it-connect.fr" target="_blank">IT-Connect.fr</a>
+          <a class="src" href="https://thehackernews.com" target="_blank">The Hacker News</a>
+        </div>
+        <div class="col gap-6">
+          <p class="body-default-s" style="font-weight:600;color:var(--neutral-on-background-medium);margin-bottom:4px;">Sites institutionnels</p>
+          <a class="src" href="https://cyber.gouv.fr" target="_blank">ANSSI — cyber.gouv.fr</a>
+          <a class="src" href="https://www.cert.ssi.gouv.fr" target="_blank">CERT-FR — cert.ssi.gouv.fr</a>
+          <a class="src" href="https://www.microsoft.com/fr-fr/security/business/security-101/what-is-zero-trust-architecture" target="_blank">Microsoft Security — Zero Trust</a>
+        </div>
+        <div class="col gap-6">
+          <p class="body-default-s" style="font-weight:600;color:var(--neutral-on-background-medium);margin-bottom:4px;">Rapports et etudes</p>
+          <a class="src" href="https://www.entrust.com/fr/resources/learn/zero-trust" target="_blank">Entrust — Ponemon State of Zero Trust 2024</a>
+          <a class="src" href="https://nvd.nist.gov" target="_blank">NIST NVD — Base CVE</a>
+          <a class="src" href="https://blog.interdata.fr/zero-trust-architecture" target="_blank">Interdata — Architecture ZTA NIST</a>
+        </div>
+        <div class="col gap-6">
+          <p class="body-default-s" style="font-weight:600;color:var(--neutral-on-background-medium);margin-bottom:4px;">Forums et communautes</p>
+          <a class="src" href="https://www.reddit.com/r/netsec" target="_blank">Reddit r/netsec</a>
+          <a class="src" href="https://www.reddit.com/r/sysadmin" target="_blank">Reddit r/sysadmin</a>
+          <a class="src" href="https://networkengineering.stackexchange.com" target="_blank">Stack Exchange Network Eng.</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>2026 / <a href="about.html">Mathis Romer</a> / BTS SIO SISR</p>
+    <div class="footer-icons">
+      <a href="mailto:mathisromer2@gmail.com" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      <a href="tel:0649244400" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.8 19.8 0 01.12 1.23a2 2 0 012-.22h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script src="particles.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>A propos - Mathis Romer</title>
+  <link rel="stylesheet" href="tokens.css"/>
+  <style>
+    #bg { position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none; }
+    .mask-top,.mask-bottom,nav.pill,main,footer { position:relative;z-index:1; }
+  </style>
+</head>
+<body>
+<div class="mask-top"></div>
+<div class="mask-bottom"></div>
+<nav class="pill">
+  <a href="index.html" class="home-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+  <div class="nav-sep"></div>
+  <a href="about.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="nav-label">A propos</span></a>
+  <a href="experiences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="nav-label">Experiences</span></a>
+  <a href="competences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Competences</span></a>
+  <a href="veille.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span class="nav-label">Veille</span></a>
+  <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="nav-label">Contact</span></a>
+</nav>
+<style>
+.toc{position:fixed;left:0;top:50%;transform:translateY(-50%);padding-left:24px;display:flex;flex-direction:column;gap:28px;z-index:2;}
+.toc-link{font-size:12px;font-weight:500;color:var(--neutral-on-background-weak);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color var(--transition-micro-medium);}
+.toc-link::before{content:'';width:16px;height:1px;background:currentColor;opacity:0.4;}
+.toc-link:hover{color:var(--neutral-on-background-strong);}
+.toc-sub{padding-left:8px;font-size:11px;color:var(--neutral-on-background-weak);text-decoration:none;display:block;margin-top:2px;}
+@media(max-width:1100px){.toc{display:none;}}
+</style>
+<div class="toc">
+  <a class="toc-link" href="#intro">Introduction</a>
+  <a class="toc-link" href="#exp">Experiences</a>
+  <a class="toc-sub" href="#orange">Orange</a>
+  <a class="toc-sub" href="#necker">Hopital Necker</a>
+  <a class="toc-link" href="#formation">Formation</a>
+  <a class="toc-link" href="#skills">Competences</a>
+</div>
+<main>
+  <div class="column" style="max-width:var(--max-width-m);">
+    <div class="about-layout">
+      <div class="about-sidebar">
+        <div class="reveal reveal-d1"><div class="avatar avatar-xl">MR</div></div>
+        <div class="reveal reveal-d2 col gap-8" style="align-items:center;">
+          <div class="row gap-8" style="color:var(--brand-on-background-weak);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="body-default-s">Gentilly, France</span>
+          </div>
+          <div class="row gap-8 wrap" style="justify-content:center;">
+            <span class="tag">Francais natif</span>
+            <span class="tag">Anglais</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-body col gap-40">
+        <div id="intro" class="col gap-16">
+          <div class="reveal reveal-d1"><h1 class="display-strong-xl">Mathis Romer</h1></div>
+          <div class="reveal reveal-d2"><p class="display-default-xs on-neutral-weak">Etudiant BTS SIO - Option SISR</p></div>
+          <div class="reveal reveal-d3 row gap-8 wrap">
+            <a href="mailto:mathisromer2@gmail.com" class="btn btn-secondary" style="font-size:13px;padding:7px 14px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email
+            </a>
+            <a href="tel:0649244400" class="btn btn-secondary" style="font-size:13px;padding:7px 14px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.8 19.8 0 01.12 1.23a2 2 0 012-.22h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>Telephone
+            </a>
+          </div>
+          <div class="reveal reveal-d4 col gap-12 body-default-l">
+            <p>Passionne par l'infrastructure IT, les systemes et les reseaux, je suis en <strong style="color:var(--neutral-on-background-strong);font-weight:500;">BTS SIO option SISR</strong>. Titulaire d'un <strong style="color:var(--neutral-on-background-strong);font-weight:500;">Baccalaureat General</strong>.</p>
+            <p>A travers deux stages dans des environnements varies, j'ai acquis une experience pratique solide : infrastructure telecoms chez Orange et support IT en milieu hospitalier a l'Hopital Necker (AP-HP).</p>
+          </div>
+        </div>
+        <div class="line-h reveal"></div>
+        <div class="col gap-28">
+          <h2 id="exp" class="display-strong-s">Experiences professionnelles</h2>
+          <div class="exp-block reveal">
+            <div class="row between align-start">
+              <span id="orange" class="heading-strong-l">Orange</span>
+              <span class="heading-default-xs">Stage</span>
+            </div>
+            <p class="body-default-s" style="color:var(--neutral-on-background-weak);margin-top:2px;">2 Rue des Cereales Bat. 134, 93210 Saint-Denis</p>
+            <p class="body-default-s on-brand mt-8">Technicien informatique / Reseau</p>
+            <ul class="exp-achievements">
+              <li>Intervention sur l'infrastructure reseau et systemes</li>
+              <li>Support technique et assistance aux equipes</li>
+              <li>Configuration et maintenance des equipements IT</li>
+            </ul>
+          </div>
+          <div class="line-h"></div>
+          <div class="exp-block reveal">
+            <div class="row between align-start">
+              <span id="necker" class="heading-strong-l">Hopital Necker &mdash; AP-HP</span>
+              <span class="heading-default-xs">Stage</span>
+            </div>
+            <p class="body-default-s" style="color:var(--neutral-on-background-weak);margin-top:2px;">149 Rue de Sevres, 75015 Paris</p>
+            <p class="body-default-s on-brand mt-8">Technicien Help Desk / Support IT</p>
+            <ul class="exp-achievements">
+              <li>Assistance aux utilisateurs dans un environnement medical critique</li>
+              <li>Maintenance preventive et corrective du parc informatique</li>
+              <li>Gestion des incidents et suivi des tickets</li>
+            </ul>
+          </div>
+        </div>
+        <div class="line-h reveal"></div>
+        <div class="col gap-20">
+          <h2 id="formation" class="display-strong-s">Formation</h2>
+          <div class="col gap-4 reveal">
+            <span class="heading-strong-l">BTS SIO option SISR</span>
+            <span class="heading-default-xs">En cours &middot; 2026</span>
+          </div>
+          <div class="line-h"></div>
+          <div class="col gap-4 reveal">
+            <span class="heading-strong-l">Baccalaureat General</span>
+            <span class="heading-default-xs">Obtenu</span>
+          </div>
+        </div>
+        <div class="line-h reveal"></div>
+        <div class="col gap-20 mb-48">
+          <h2 id="skills" class="display-strong-s">Competences techniques</h2>
+          <div class="skill-block reveal"><span class="heading-strong-l">Virtualisation</span><p class="body-default-m mt-8">VMware vSphere, Hyper-V</p></div>
+          <div class="line-h"></div>
+          <div class="skill-block reveal"><span class="heading-strong-l">Sauvegarde et Restauration</span><p class="body-default-m mt-8">Veeam Backup, Windows Server Backup</p></div>
+          <div class="line-h"></div>
+          <div class="skill-block reveal"><span class="heading-strong-l">Active Directory</span><p class="body-default-m mt-8">Gestion utilisateurs, GPO, droits d'acces, Windows Server</p></div>
+          <div class="line-h"></div>
+          <div class="skill-block reveal"><span class="heading-strong-l">Reseaux et Securite</span><p class="body-default-m mt-8">Palo Alto Networks, NGFW, GLPI, TCP/IP</p></div>
+          <div class="line-h"></div>
+          <div class="skill-block reveal"><span class="heading-strong-l">Support et Deploiement</span><p class="body-default-m mt-8">Deploiement postes, maintenance preventive, Windows 10/11</p></div>
+          <div class="line-h"></div>
+          <div class="skill-block reveal"><span class="heading-strong-l">Analyse de risque</span><p class="body-default-m mt-8">Methode EBIOS, identification des menaces, cartographie des risques, plan de continuite</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>2026 / <a href="about.html">Mathis Romer</a> / BTS SIO SISR</p>
+    <div class="footer-icons">
+      <a href="mailto:mathisromer2@gmail.com" class="icon-btn" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+      <a href="tel:0649244400" class="icon-btn" title="Tel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.8 19.8 0 01.12 1.23a2 2 0 012-.22h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+<script src="particles.js"></script>
+</body>
+</html>

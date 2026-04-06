@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Experiences - Mathis Romer</title>
+  <link rel="stylesheet" href="tokens.css"/>
+  <style>
+    #bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+    .mask-top,.mask-bottom,nav.pill,main,footer{position:relative;z-index:1;}
+    .wcard{display:flex;flex-direction:column;border:1px solid var(--neutral-border-medium);border-radius:var(--radius-l);background:rgba(22,22,22,0.6);backdrop-filter:blur(8px);overflow:hidden;transition:border-color var(--transition-micro-medium),transform var(--transition-macro-medium);}
+    .wcard:hover{border-color:var(--neutral-border-strong);transform:translateX(4px);}
+    .wthumb{height:200px;position:relative;overflow:hidden;border-bottom:1px solid var(--neutral-border-weak);}
+    .wthumb img{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(0.3) brightness(0.5) hue-rotate(160deg);transition:filter var(--transition-macro-medium);}
+    .wcard:hover .wthumb img{filter:saturate(0.5) brightness(0.65) hue-rotate(160deg);}
+    .wthumb-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,0.7) 0%,transparent 60%);pointer-events:none;z-index:1;}
+    .wthumb-label{position:absolute;bottom:12px;left:14px;z-index:2;display:flex;align-items:center;gap:8px;}
+    .wthumb-label span{font-family:monospace;font-size:11px;color:rgba(6,182,212,0.9);letter-spacing:0.06em;background:rgba(13,17,23,0.75);padding:3px 8px;border-radius:4px;border:1px solid rgba(6,182,212,0.2);}
+    .wbody{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px;}
+    .wmeta{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;}
+    .waddr{font-size:0.78rem;color:var(--neutral-on-background-weak);display:flex;align-items:center;gap:5px;margin-top:2px;}
+    .wco{font-size:0.8rem;color:var(--brand-on-background-strong);font-weight:500;}
+    .wli{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+    .wli li{font-size:0.87rem;color:var(--neutral-on-background-medium);line-height:1.6;padding-left:16px;position:relative;}
+    .wli li::before{content:'-';position:absolute;left:0;color:var(--neutral-on-background-weak);}
+    .badge-new{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:9999px;font-size:11px;font-weight:600;background:var(--brand-alpha-medium);border:1px solid var(--brand-alpha-strong);color:var(--brand-on-background-strong);}
+    .badge-new::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--brand-solid);animation:blink 2s infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+  </style>
+</head>
+<body>
+<div class="mask-top"></div>
+<div class="mask-bottom"></div>
+<nav class="pill">
+  <a href="index.html" class="home-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+  <div class="nav-sep"></div>
+  <a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="nav-label">A propos</span></a>
+  <a href="experiences.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="nav-label">Experiences</span></a>
+  <a href="competences.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Competences</span></a>
+  <a href="veille.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span class="nav-label">Veille</span></a>
+  <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="nav-label">Contact</span></a>
+</nav>
+<main>
+  <div class="column gap-40">
+    <div class="col gap-8 reveal reveal-d1">
+      <h1 class="display-strong-l">Experiences</h1>
+      <p class="body-default-xl">2 stages en entreprise depuis ma formation.</p>
+    </div>
+    <div class="col gap-20">
+
+      <!-- ORANGE -->
+      <div class="wcard reveal reveal-d2">
+        <div class="wthumb">
+          <img src="img-orange.webp" alt="Orange Saint-Denis"/>
+          <div class="wthumb-overlay"></div>
+          <div class="wthumb-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(6,182,212,0.9)" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Orange &mdash; Saint-Denis (93)</span>
+          </div>
+        </div>
+        <div class="wbody">
+          <div class="wmeta">
+            <div class="row gap-8 wrap">
+              <span class="heading-strong-l" style="font-size:1.1rem;">Technicien informatique / Reseau</span>
+              <span class="badge-new">Stage</span>
+            </div>
+            <span class="tag">Stage</span>
+          </div>
+          <p class="waddr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            2 Rue des Cereales Bat. 134, 93210 Saint-Denis
+          </p>
+          <p class="wco">Orange &middot; Seine-Saint-Denis (93)</p>
+          <p class="body-default-m">Stage au sein d'Orange, acteur majeur des telecommunications. Intervention sur l'infrastructure reseau et systemes dans un environnement grand compte.</p>
+          <ul class="wli">
+            <li>Intervention sur l'infrastructure reseau et systemes</li>
+            <li>Support technique et assistance aux equipes</li>
+            <li>Configuration et maintenance des equipements IT</li>
+          </ul>
+          <div class="skill-tags-row mt-8"><span class="tag">Reseaux</span><span class="tag">Infrastructure</span><span class="tag">Support</span><span class="tag">Telecoms</span></div>
+        </div>
+      </div>
+
+      <!-- NECKER -->
+      <div class="wcard reveal reveal-d3">
+        <div class="wthumb">
+          <img src="img-necker.jpg" alt="Hopital Necker AP-HP"/>
+          <div class="wthumb-overlay"></div>
+          <div class="wthumb-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(6,182,212,0.9)" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Hopital Necker &mdash; Paris 15e</span>
+          </div>
+        </div>
+        <div class="wbody">
+          <div class="wmeta">
+            <span class="heading-strong-l" style="font-size:1.1rem;">Technicien Help Desk / Support IT</span>
+            <span class="tag">Stage</span>
+          </div>
+          <p class="waddr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            149 Rue de Sevres, 75015 Paris
+          </p>
+          <p class="wco">Hopital Necker &mdash; Enfants Malades (AP-HP) &middot; Paris 15e</p>
+          <p class="body-default-m">Stage dans l'un des hopitaux pediatriques de reference d'Europe. Environnement IT critique ou la disponibilite des systemes est primordiale pour les soins aux patients.</p>
+          <ul class="wli">
+            <li>Assistance aux utilisateurs dans un environnement medical critique</li>
+            <li>Maintenance preventive et corrective du parc informatique</li>
+            <li>Gestion des incidents et suivi des tickets IT</li>
+          </ul>
+          <div class="skill-tags-row mt-8"><span class="tag">Help Desk</span><span class="tag">Support N1/N2</span><span class="tag">Maintenance</span><span class="tag">Milieu medical</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>2026 / <a href="about.html">Mathis Romer</a> / BTS SIO SISR</p>
+    <div class="footer-icons">
+      <a href="mailto:mathisromer2@gmail.com" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      <a href="tel:0649244400" class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.8 19.8 0 01.12 1.23a2 2 0 012-.22h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script src="particles.js"></script>
+</body>
+</html>
